@@ -161,6 +161,7 @@ function settle() {
   },80);
 }
 function turnTo(n) {
+  stopSwap();
   const next = (n % steps + steps) % steps;
   if (next === frame) return;
   frame = next;
@@ -187,10 +188,75 @@ function clearTurn() {
   useStill();
   prepareTurn();
 }
+let swap;
+function stopSwap() {
+  if (!swap) return;
+  swap.ghost?.remove();
+  swap.effects.forEach(effect => effect.cancel());
+  swap = null;
+}
+function swapModel(direction) {
+  const previous = getComputedStyle(viewer);
+  const pose = previous.transform;
+  const opacity = Number(previous.opacity);
+  stopSwap();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    showProject(current + direction);
+    return;
+  }
+  const state = swap = {effects:[]};
+  function play(element, keys, duration, easing='linear') {
+    const effect = element.animate(keys,{duration,easing});
+    state.effects.push(effect);
+    return effect;
+  }
+  const slide = (x,scale) => 'translateX('+direction*x+'%) scale('+scale+')';
+  // Preserve the outgoing yaw, including a drag still using a sheet tile.
+  const source = canvas.hidden ? still : canvas;
+  if (opacity > .1 && (source === canvas || (still.complete && still.naturalWidth))) {
+    const ghost = state.ghost = document.createElement('canvas');
+    ghost.width = Math.min(1200, Math.round(viewer.clientWidth * devicePixelRatio));
+    ghost.height = Math.round(ghost.width * .8);
+    ghost.className = 'swap-ghost';
+    ghost.style.width = previous.width;
+    ghost.setAttribute('aria-hidden','true');
+    ghost.getContext('2d')?.drawImage(source,0,0,ghost.width,ghost.height);
+    viewer.after(ghost);
+    play(ghost,[{transform:pose,opacity},{transform:slide(-27,.66),opacity:0}],175,'ease-in')
+      .onfinish = () => ghost.remove();
+  }
+  showProject(current + direction);
+  still.style.animation = 'none';
+  play($('.pager .index'),[
+    {transform:slide(55,.85),color:'#ff6024'},
+    {transform:slide(0,1)}
+  ],260,'ease-out');
+  play($('.figure'),[{opacity:0,transform:slide(12,1)},{opacity:1,transform:'none'}],290,'ease-out');
+  play($('.leader circle'),[
+    {transform:'scale(1)',opacity:1},{transform:'scale(3)',opacity:0,offset:.35},
+    {transform:'scale(1.8)',opacity:.85,offset:.65},{transform:'scale(1)',opacity:1}
+  ],360);
+  const entry = play(viewer,[
+    {transform:slide(31,.63),opacity:0,easing:'ease-in'},
+    {transform:slide(22,.74),opacity:.32,offset:.28,easing:'cubic-bezier(.19,.75,.28,1)'},
+    {transform:slide(-.8,1.032),opacity:1,offset:.72,easing:'ease-out'},
+    {transform:slide(0,1),opacity:1}
+  ],360);
+  entry.onfinish = () => { if (swap === state) stopSwap(); };
+  // Never slide the previous poster back in while the next one downloads.
+  if (canvas.hidden && !still.complete) {
+    still.style.visibility = 'hidden';
+    const model = active;
+    still.decode().then(() => {
+      if (active === model && canvas.hidden && !frame) useStill();
+    }).catch(() => {});
+  }
+}
 prepareTurn();
 reset.onclick = () => turnTo(0);
 viewer.onpointerdown = e => {
   if (!e.isPrimary || e.button !== 0) return;
+  stopSwap();
   suppressClick = false;
   drag = {id:e.pointerId,x:e.clientX,y:e.clientY,start:frame,active:false,width:viewer.clientWidth};
   viewer.setPointerCapture(e.pointerId);

@@ -43,12 +43,9 @@ function showProject(n) {
   $('.rocket-link').setAttribute('aria-label', tr('查看 ','View ') + name + tr(' 專案',' project'));
   $('.figure').innerHTML = `<span>FIG. ${num(current+1)}</span> ${name}`;
   $('.index').textContent = num(current+1);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    img.animate([{opacity:.4}, {opacity:1}], {duration:360, easing:'ease-out'});
-  }
 }
-$('.pager .round:first-child').onclick = () => showProject(current-1);
-$('.pager .round:last-child').onclick = () => showProject(current+1);
+$('.pager .round:first-child').onclick = () => swapModel(-1);
+$('.pager .round:last-child').onclick = () => swapModel(1);
 
 const percent = n => (100*n).toFixed(2) + '%';
 function graph() {
