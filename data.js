@@ -117,8 +117,8 @@ const projects = [
     links: [['製作說明','https://github.com/Hysus12/THOR/blob/9ad858529481ba2e10b9a0c32ea820c2b81c4bf9/README.zh-TW.md']]
   },
   {
-    id: 'mission', title: '探空任務', subtitle: '冒險永無止盡', category: '3D / AR', year: 2025,
-    tech: ['內容統籌', '3D／AR 技術', '校稿'],
+    id: 'mission', title: '探空任務', subtitle: '互動繪本與 Rocket AR', category: '3D / AR', year: 2025,
+    tech: ['內容統籌', '3D／AR 技術', '校稿', 'model-viewer', 'GLB', 'USDZ'],
     summary: '我為馬格火箭的科普繪本統籌內容、校稿，並開發手機 AR 體驗，讓讀者把圖鑑中的火箭放到桌上觀察。',
     media: [
       ['mission-desk.png','望遠鏡旁的書桌與頁面下方的找物清單'],
@@ -127,15 +127,7 @@ const projects = [
       ['rocket-ar.png','手機畫面中的立體火箭與攤開的繪本']
     ],
     film: ['hKhgXZ7e3AA','馬格火箭｜繪本介紹影片','mission-film.png'],
-    links: [['挖貝｜繪本介紹與內頁試讀','https://wabay.tw/projects/spacemission?locale=zh-TW']],
-    related: ['rocket']
-  },
-  {
-    id: 'rocket', title: 'Rocket AR', subtitle: '火箭模型展覽', category: '3D / AR', year: 2025,
-    related: ['mission'],
-    tech: ['model-viewer', 'GLB', 'USDZ'],
-    media: [['rocket-ar.png','手機 AR 側拍 · 把虛擬火箭放到桌上的書頁旁']],
-    summary: '將七款運載火箭帶進瀏覽器，讓觀眾從不同角度觀察箭體，再用手機放進眼前的空間。',
+    links: [['挖貝｜繪本介紹與內頁試讀','https://wabay.tw/projects/spacemission?locale=zh-TW']]
   },
   {
     id: 'outersky', title: 'OuterSky.co', subtitle: '3D 列印作品集', category: '3D / AR', year: '2025–2026',

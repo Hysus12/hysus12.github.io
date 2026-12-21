@@ -150,19 +150,12 @@ const reports = {
       {plate:[2],caption:'農神五號與 APPL-9β 的外形與規格。兩圖採用不同縮尺。'},
       '我把 3D 模型接到手機瀏覽器。讀者掃描書頁後，可以在螢幕上轉動火箭，也可以切換到 AR，把模型放在桌面上，移動手機觀察箭體背面。',
       {plate:[3],caption:'手機 AR 實拍。虛擬火箭立在攤開的書頁上方。'},
-      {film:true}
-    ]
-  },
-  rocket:{
-    title:'Rocket AR 跨裝置火箭模型展示與擴增實境整合',
-    abstract:'本專案整合七款運載火箭的瀏覽器展示與手機擴增實境入口。每款模型共用相同的瀏覽操作，再依作業系統選用相容的模型格式與檢視器。',
-    body:[
-      {heading:'模型格式與裝置相容性'},
+      {film:true},
+      {heading:'Rocket AR 的跨裝置展示'},
       '網頁以 model-viewer 載入 GLB 檔，提供旋轉及縮放。行動裝置另有平台專用的 AR 檢視器，部分應用程式的內建瀏覽器則需提示使用者切換至外部瀏覽器。',
       {table:'模型顯示路徑',columns:['使用環境','顯示方式','格式'],rows:[['一般瀏覽器','model-viewer','GLB'],['支援 AR 的 Android','Scene Viewer','GLB'],['支援 AR 的 iOS','Quick Look','USDZ']]},
-      {heading:'實體場景中的展示'},
-      {plate:[0],caption:'手機 AR 畫面，虛擬火箭置於書頁上方。'},
-      '我負責網頁展示、模型格式整合與裝置導流。七款模型由各自的 Sketchfab 作者提供。'
+      '我負責網頁展示、模型格式整合與裝置導流。七款模型由各自的 Sketchfab 作者提供。',
+      {rocketGallery:true}
     ]
   },
   outersky:{

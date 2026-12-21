@@ -165,6 +165,7 @@ function paperBody(p,report){
     if(typeof t==='string') return `<p>${t}</p>`;
     if(t.eq)return `<div class="equation"><div>${t.eq}</div><span>(${t.ref})</span></div>`;
     if(t.table||t.bench)return paperTable(t.bench?benchmarkTable():t,++tab);
+    if(t.rocketGallery) return rocketGallery();
     if(t.film||t.videos)return t.film?flightFilm(p.film):videos(p);
     if(t.video!==undefined){
       const [file,label,poster=p.cover]=p.media[t.video];
@@ -200,7 +201,6 @@ function openProject(p) {
     <div class="paper-body">${paperBody(p,report)}</div>
     ${refs.length?`<section class="references"><h3>${tr('參考資料與專案紀錄','References and records')}</h3><ol>${refs.map(r=>`<li>${r}</li>`).join('')}</ol></section>`:''}
     ${p.related ? relatedProjects(p.related) : ''}
-    ${p.id==='rocket'?rocketGallery():''}
     ${p.id==='outersky'?makerGallery():''}
     <a class="credit" href="${tr('credits.html','credits-en.html')}" target="_blank" rel="noopener">${tr('素材來源與授權','Credits and licenses')} ↗</a>`;
   if (p.id==='mini4') $('.seek').onclick=()=>{
@@ -223,7 +223,7 @@ function openProject(p) {
   dialog.scrollTop = 0;
 }
 function syncProject() {
-  const hash = location.hash === '#survey' ? '#priora' : location.hash;
+  const hash = ({'#survey':'#priora', '#rocket':'#mission'})[location.hash] || location.hash;
   const p = projects.find(p => '#'+p.id === hash);
   if (p) openProject(p);
   else if (dialog.open) {
