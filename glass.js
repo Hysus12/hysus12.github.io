@@ -92,7 +92,12 @@
     }
     const invalidate = () => { start = -Infinity; last = -Infinity; schedule(); };
     new ResizeObserver(invalidate).observe(root);
-    root.addEventListener('load', invalidate, true);
+    root.addEventListener('load', event => {
+      const el=event.target;
+      if (el.tagName !== 'IMG') return;
+      const rect=el.getBoundingClientRect();
+      if (rect.top < height+pad+glass.offsetTop && rect.bottom > -pad) invalidate();
+    }, true);
     root.addEventListener('click', invalidate);
     document.fonts.ready.then(invalidate);
     function cache(y) {

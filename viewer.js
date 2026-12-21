@@ -21,35 +21,91 @@ function loadImage(src,priority='auto') {
   return image;
 }
 
-function requestSheet(model,quick,priority) {
-  const slot = quick ? 'preview' : 'full';
-  if (model[slot] || !ctx) return;
-  const src = 'assets/turn/'+model.key+(quick?'-quick':'')+'.webp';
+// Reuse in-flight and decoded previews across model switches. Keep full sheets local.
+const previews = new Map();
+function previewFor(key, priority) {
+  let sheet = previews.get(key);
+  if (!sheet || (sheet.failed && priority === 'high')) {
+    const image = loadImage('assets/turn/'+key+'-quick.webp',priority);
+    sheet = {image, columns:6, stride:2};
+    previews.set(key,sheet);
+    sheet.done = image.decode().then(() => { sheet.ready = true; },
+      () => { sheet.failed = true; });
+  } else if (!sheet.ready && priority === 'high') {
+    sheet.image.fetchPriority = 'high';
+  }
+  return sheet;
+}
+
+let warming = false;
+async function warmNext() {
+  if (warming || constrained || !ctx) return;
+  warming = true;
+  try {
+    while (!document.hidden && previews.size < showcase.length) {
+      if (!active.preview.ready && !active.preview.failed) break;
+      const next = showcase.slice(current+1).concat(showcase.slice(0,current))
+        .find(([key]) => !previews.has(key));
+      if (!next) break;
+      await previewFor(next[0],'low').done;
+    }
+  } finally {
+    warming = false;
+  }
+}
+document.addEventListener('visibilitychange',warmNext);
+
+function preparePreview(model) {
+  if (!ctx) return;
+  const sheet = model.preview = previewFor(model.key,'high');
+  const show = () => {
+    if (active !== model) return;
+    if (sheet.failed) requestSheet(model,'high');
+    else if (!model.full?.ready) {
+      if (frame && model.detail !== frame) schedulePaint();
+      if (!frame) {
+        drawTile(sheet,0);
+        if (!still.complete || !still.naturalWidth) {
+          still.style.visibility = 'hidden';
+          canvas.hidden = false;
+          still.decode().then(() => {
+            if (active === model && !frame) useStill();
+          }).catch(() => {});
+        }
+      }
+    }
+    warmNext();
+  };
+  if (sheet.ready) show();
+  else sheet.done.then(show);
+}
+function requestSheet(model,priority) {
+  if (model.full || !ctx) return;
+  const src = 'assets/turn/'+model.key+'.webp';
   const image = loadImage(src,priority);
-  const sheet = model[slot] = {image, ready:false, columns:quick?6:7, stride:quick?2:1};
+  const sheet = model.full = {image, ready:false, columns:7, stride:1};
   image.decode().then(() => {
-    if (active !== model || (quick && model.full?.ready)) return;
+    if (active !== model) return;
     sheet.ready = true;
-    if (!quick) model.preview = null;
     // Warm the canvas before the first gesture without replacing the cover.
     if (canvas.hidden && !frame) drawTile(sheet,0);
     if (frame && model.detail !== frame) schedulePaint();
   }).catch(() => {
     if (active !== model) return;
     sheet.failed = true;
-    if (quick) requestSheet(model,false,'high');
     if (frame && model.preview?.failed && model.full?.failed) settle();
   });
 }
 
 function prepareTurn() {
   const model = active = {key:showcase[current][0], detail:0};
-  requestSheet(model,true,'high');
+  preparePreview(model);
   if (!constrained) {
     // Let rapid pager clicks pass without fetching full-size sheets for skipped models.
     setTimeout(() => {
+      model.canUpgrade = true;
       if (model === active && !document.hidden && viewer.getBoundingClientRect().bottom > 0)
-        requestSheet(model,false,'low');
+        requestSheet(model,drag?.active?'high':'low');
     },350);
   }
 }
@@ -117,7 +173,8 @@ function turnTo(n) {
   }
   if (active.detail === frame) useStill();
   else schedulePaint();
-  if (!constrained) requestSheet(active,false,'high');
+  if (active.canUpgrade && !active.full) requestSheet(active,'high');
+  if (active.full && !active.full.ready) active.full.image.fetchPriority='high';
   if (!drag?.active || !ctx || (active.preview?.failed && active.full?.failed)) settle();
 }
 function clearTurn() {

@@ -34,10 +34,10 @@ let current = 0;
 $('.pager .total').textContent = num(showcase.length);
 function showProject(n) {
   current = (n + showcase.length) % showcase.length;
-  clearTurn();
   const [key, name, project] = showcase[current];
   const img = $('#rocket-img');
   img.src = 'assets/hero-' + key + '.webp';
+  clearTurn();
   img.alt = name + tr(' 3D 渲染圖',' 3D rendering');
   $('.rocket-link').href = $('.figure').href = '#' + project;
   $('.rocket-link').setAttribute('aria-label', tr('查看 ','View ') + name + tr(' 專案',' project'));
