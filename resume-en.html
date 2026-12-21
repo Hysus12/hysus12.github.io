@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jun Yi Huang · Engineering résumé</title>
+<style>
+@font-face{font-family:Inter;src:url(assets/inter.woff2);font-weight:100 900}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{width:210mm;margin:auto;padding:12mm 16mm;font:10pt/1.4 Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#191a1c;print-color-adjust:exact}
+h1,h2,h3,p{margin:0}
+h1{font-size:30pt;letter-spacing:1px;line-height:1.25}
+h1 span{font-size:20pt;letter-spacing:-.7px;padding-left:10px}
+.head{display:flex;justify-content:space-between;align-items:center}
+.head div:last-child{text-align:right}
+a{color:inherit;text-decoration:underline;text-decoration-color:#989898;text-underline-offset:3px}
+.head a{display:block;font-size:10pt;margin:3px 0}
+.head p{font-size:12pt;margin-top:10px;color:#444}
+h2{font-size:14pt;display:flex;gap:11px;align-items:center;margin:12px 0 5px;border-bottom:1px solid #d6d6d4;padding-bottom:5px}
+h2 span{font:600 9pt Consolas,monospace;text-transform:uppercase;letter-spacing:1.7px;color:#c54111;margin-top:3px}
+h2:before{content:"";width:4px;height:16px;background:#fc5b1b}
+h3{font-size:11pt;margin-bottom:2px}
+p{color:#47494c}
+.row{display:grid;grid-template-columns:145px 1fr;margin-top:7px}
+.row>span{font:9pt/1.75 Consolas,monospace}
+.project{margin-top:12px}
+.project h3{display:flex;justify-content:space-between;align-items:baseline}
+.project span{font-size:9pt;color:#555;font-weight:500}
+.skills{display:grid;grid-template-columns:145px 1fr;row-gap:4px}
+</style>
+</head>
+<body>
+<div class="head">
+  <div><h1>Jun Yi Huang</h1><p>Embedded systems · Hardware · Space systems engineering</p></div>
+  <div><a href="https://github.com/Hysus12">github.com/Hysus12 ↗</a><a href="https://github.com/terakieR116">github.com/terakieR116 ↗</a></div>
+</div>
+<h2>Experience</h2>
+<div class="row"><span>Jan 2024 – present</span><div>
+  <h3>Advanced Rocket Research Center · Systems Engineer</h3>
+  <p>Designed a multichannel ignition controller through ARRC for a Taiwan Space Agency project. Performed failure mode and effects analysis and interface tests. The system entered service at the 2025 Taiwan Cup rocket competition.</p>
+</div></div>
+<div class="row"><span>May 2021 – Nov 2025</span><div>
+  <h3>Terakie Inc. · Systems Integration Engineer</h3>
+  <p>Integrated LIBRA and SCORPIO subsystems at Magnus Rocket. Built a reaction wheel prototype, a launch operations interface and production test tools. <a href="https://www.youtube.com/watch?v=NxViplyqR7w">SCORPIO II launch and recovery ↗</a></p>
+</div></div>
+<div class="row"><span>Sep 2023 – present</span><div>
+  <h3>National Yang Ming Chiao Tung University · Space Systems Research</h3>
+  <p>Coordinated avionics, payload, structures and propulsion interfaces on the 11-person <a href="https://nctu-alumni-voice.sec.nycu.edu.tw/?p=5069">SSTO sounding rocket ↗</a> team. Participated in integration tests and preflight verification. The team recovered the full vehicle at Xuhai in August 2024.</p>
+</div></div>
+<h2>Projects</h2>
+<div class="project"><h3>Mini4 · Dynamics and bench testing<span>MATLAB / Simulink / Simscape</span></h3>
+<p>Modeled electric actuators and a two-axis rig. Axis-specific feedforward reduced vector RMS error from 3.923° to 1.180° (69.9%) on the final two circles. Reduced phase error accounted for most of the improvement.</p></div>
+<div class="project"><h3><a href="https://github.com/Hysus12/Gnosis-public">Priora · Survey response prediction ↗</a><span>AI-Stand / Gnosis / Python</span></h3>
+<p>Used TF-IDF and ridge regression to predict GSS response distributions. Top-choice accuracy rose from 43.90% to 77.41% on 549 question–year test cases. MAE was 6.46 percentage points. Accuracy on 688 future-year cases was 68.75%.</p></div>
+<div class="project"><h3><a href="https://github.com/Hysus12/VirgoPilot">Virgo-Pilot · Flight controller ↗</a><span>KiCad / STM32H573 / ESP32-S3</span></h3>
+<p>Integrated sensors, control, logging and Wi-Fi on a six-layer 72 × 125 mm PCB. Checked the design with Python and KiCad CLI. Added 371 mm² of ground copper and 14 vias around three supplies. Fabrication files are ready for the prototype. First power-up is pending.</p></div>
+<h2>Education</h2>
+<div class="row"><span>Since 2023</span><strong>NYCU · Master’s program in Space Systems Engineering</strong></div>
+<div class="row"><span>2017 — 2021</span><strong>Tamkang University · Bachelor’s degree in Civil Engineering</strong></div>
+<h2>Skills</h2>
+<div class="skills">
+  <strong>Hardware</strong><p>KiCad, STM32, ESP32, ESP8266, inertial sensing, motor control</p>
+  <strong>Simulation & code</strong><p>Python, C++, TypeScript, MATLAB / Simulink</p>
+  <strong>Design</strong><p>SolidWorks, AutoCAD, FDM and SLA 3D printing</p>
+</div>
+<p style="border-top:1px solid #ddd;margin-top:18px;padding-top:10px;font-size:10pt">More projects　 <a href="https://github.com/Hysus12/THOR">THOR automatic curtains ↗</a>　　 <a href="https://hysus12.github.io/HephCAD/">HephCAD ↗</a>　　 <a href="https://makerworld.com/en/@OuterSky">OuterSky.co · MakerWorld portfolio ↗</a></p>
+</body>
+</html>

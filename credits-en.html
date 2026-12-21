@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Credits and licenses · Hysus</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/h.svg">
+  <script src="data.js"></script>
+</head>
+<body>
+  <main class="sources">
+    <a class="brand" href="index.html?lang=en"><img src="assets/h.svg" alt="">Hysus</a>
+    <h2>Credits and licenses</h2>
+    <h3>Portfolio models</h3>
+    <p>Mini4 uses existing geometry for the lower assembly, rings, leg joints and feet. The upper frame, battery, electronics, cables and propellers were reconstructed from photographs. SSTO uses the original model and team markings. Virgo-Pilot uses the board STEP model and layout image.</p>
+    <p>LIBRA, SCORPIO III and the first reaction wheel were reconstructed in Blender from photographs. The six turntable views are independently scaled illustrations.</p>
+    <h3>Rocket AR models</h3>
+    <p>Rocket AR previews use GLB files from <a href="https://github.com/terakieR116">terakieR116</a>. The creators below license their models under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I adjusted the camera, materials, normals and lights in Blender and rendered the previews as WebP.</p>
+    <div id="models"></div>
+    <h3>Project media</h3>
+    <p>Sample spreads and artwork for <i>Space Mission: The Adventure Never Ends</i> come from the <a href="https://wabay.tw/projects/spacemission?locale=zh-TW">Magnus Rocket campaign on WaBay</a>. Magnus Rocket also published the <a href="https://www.youtube.com/watch?v=hKhgXZ7e3AA">book trailer</a>.</p>
+    <p>Images and GIFs come from public projects by <a href="https://github.com/Hysus12">Hysus12</a>. The layout crops the original files for display.</p>
+    <div id="repos"></div>
+    <p>© 2026 the Virgo-Pilot project copyright holders. The original Virgo-Pilot designs, illustrations and documentation are for noncommercial use. Third-party assets retain their original licenses.</p>
+    <p>Priora charts use the <a href="https://github.com/Hysus12/Gnosis-public/blob/main/docs/gss-results.json">public Gnosis results</a> based on the <a href="https://gss.norc.org/">NORC General Social Survey</a>. Early <a href="https://github.com/Hysus12/AI-Stand">AI-Stand</a> experiments used a separate test set.</p>
+    <h3>Aerospace projects and team records</h3>
+    <p>SSTO, ARRC, Mini4, landing gear, TVC and AR media come from personal and team records. Videos are silent web copies. Original creators retain rights to their photographs and footage, which are excluded from the code license.</p>
+    <p>The booth, LIBRA and landing legs appear in project photos. The reaction wheel photo comes from magnus_rocket’s May 12, 2023 post. <a href="https://www.youtube.com/watch?v=NxViplyqR7w">SCORPIO II footage</a> is hosted on YouTube.</p>
+    <p>Mini4 traces, error data and decomposition come from Figure 7.7, Table 7.8 and Equation 7.7 of Jun Yi Huang’s thesis, version 7. The bench, landing leg and TVC sequences use frames from the original recordings.</p>
+    <p>SSTO mission sources include the <a href="https://nctu-alumni-voice.sec.nycu.edu.tw/?p=5069">NYCU alumni magazine</a> and <a href="https://www.cna.com.tw/news/ait/202408050203.aspx">Central News Agency</a>.</p>
+    <h3>3D prints</h3>
+    <p>The ten covers, trophy parts diagram and video come from my <a href="https://makerworld.com/en/@OuterSky">OuterSky.co MakerWorld profile</a>. Each MakerWorld listing specifies its license.</p>
+    <h3>Fonts</h3>
+    <p>Inter · <a href="assets/inter.txt">SIL Open Font License</a></p>
+    <p><a href="https://fonts.google.com/specimen/Noto+Serif+TC">Noto Serif TC</a> · <a href="assets/noto-serif-tc.txt">SIL Open Font License</a> · Report font subset</p>
+    <br><a class="btn" href="index.html?lang=en">Back to portfolio</a>
+  </main>
+  <script>
+    document.querySelector('#models').innerHTML = rockets.map(([,name,repo,author,source]) =>
+      `<p><a href="https://sketchfab.com/3d-models/${source}">${name}</a> · ${author} · <a href="https://github.com/terakieR116/${repo}">Viewer source</a></p>`).join('');
+    const licences = {virgo:'Noncommercial',heph:'MIT',power:'Apache 2.0',nose:'MIT'};
+    document.querySelector('#repos').innerHTML = projects.filter(p=>p.repo).map(p=>
+      `<p><a href="https://github.com/Hysus12/${p.repo}">${p.repo}</a>${licences[p.id] ? ' · <a href="assets/'+p.repo+'.txt">'+licences[p.id]+'</a>' : ''}</p>`).join('');
+  </script>
+</body>
+</html>

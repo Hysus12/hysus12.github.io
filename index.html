@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="黃俊溢 Jun Yi Huang 的工程作品集，收錄馬格火箭、Mini4 桌邊測試、SSTO 飛行、ARRC 系統工程、Priora 問卷預測與機電整合。">
+  <title>Hysus · 黃俊溢 Jun Yi Huang — 工程作品集</title>
+  <link rel="icon" href="assets/h.svg">
+  <link rel="preload" href="assets/inter.woff2" as="font" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="data.js"></script>
+  <script defer src="reports.js"></script>
+  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="glass.css">
+  <script defer src="glass.js"></script>
+  <script defer src="locale.js"></script>
+  <script defer src="main.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8C5.7.8.6 5.9.6 12.2c0 5 3.3 9.3 7.8 10.8.57.1.78-.25.78-.55l-.01-2.1c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.2-1.27-5.2-5.65 0-1.25.45-2.27 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.73.11 3.02.73.79 1.18 1.81 1.18 3.06 0 4.39-2.67 5.36-5.22 5.64.41.35.78 1.05.78 2.12l-.01 3.13c0 .3.2.66.79.55a11.4 11.4 0 0 0-3.63-22.2Z"/></symbol>
+  </svg>
+  <header>
+    <div class="glass" aria-hidden="true"></div>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="assets/h.svg" alt="">Hysus</a>
+      <nav aria-label="主要導覽">
+        <a href="#home" aria-current="location">首頁</a>
+        <a href="#works">一些專案</a>
+        <a href="#about">關於我</a>
+      </nav>
+      <a class="language" href="?lang=en" lang="en" hreflang="en">EN</a>
+      <details class="accounts">
+        <summary aria-label="GitHub 帳號"><svg class="i"><use href="#github"/></svg><span>GitHub</span><svg class="i small"><use href="#chevron"/></svg></summary>
+        <div>
+          <a target="_blank" rel="noopener" href="https://github.com/Hysus12">Hysus12 <svg class="i"><use href="#out"/></svg></a>
+          <a target="_blank" rel="noopener" href="https://github.com/terakieR116">terakieR116 <svg class="i"><use href="#out"/></svg></a>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main>
+    <section id="home">
+      <div class="wrap intro">
+        <div class="copy">
+          <div class="kicker">Engineering Portfolio</div>
+          <h1>Hysus<span>.</span></h1>
+          <div class="byline">黃俊溢 <span>Jun Yi Huang</span></div>
+          <p>我喜愛思考、設計、優化、動手實作，從火箭飛控到窗簾皆然。</p>
+          <div class="actions">
+            <a class="btn primary" href="#works">瀏覽作品<svg class="i"><use href="#down"/></svg></a>
+            <a class="btn" href="Jun-Yi-Huang.pdf" download>下載履歷<svg class="i"><use href="#download"/></svg></a>
+          </div>
+        </div>
+        <div class="stage" role="region" aria-label="專案成品 3D 渲染圖" aria-roledescription="輪播">
+          <svg class="plot" viewBox="0 0 680 500" fill="none" aria-hidden="true">
+            <g stroke="#93938e" stroke-width=".85">
+              <circle cx="350" cy="250" r="207" opacity=".48"/>
+              <circle cx="350" cy="250" r="189" stroke-dasharray="3 6" opacity=".52"/>
+              <path d="M350 21V480M84 250H643" stroke-dasharray="4 6" opacity=".48"/>
+              <path d="M350 35v16m0 398v16M135 250h16m398 0h16"/>
+              <path d="M68 434 646 58" stroke-dasharray="7 5" opacity=".6"/>
+              <ellipse cx="350" cy="250" rx="331" ry="101" transform="rotate(-21 350 250)" opacity=".66"/>
+              <path d="M63 154h12m-6-6v12M613 346h12m-6-6v12M189 445h10m-5-5v10M473 41h10m-5-5v10"/>
+            </g>
+            <g fill="#ff5b23"><circle cx="556" cy="229" r="4"/><circle cx="174" cy="359" r="4"/><circle cx="91" cy="390" r="3"/></g>
+          </svg>
+          <a href="#mini4" class="rocket-link" draggable="false" aria-describedby="spin-tip" aria-label="查看 Mini4 專案"><img draggable="false" id="rocket-img" src="assets/hero-mini4.webp" alt="Mini4 3D 渲染圖" fetchpriority="high"></a>
+          <svg class="plot leader" viewBox="0 0 680 500" fill="none" aria-hidden="true">
+            <path d="M79 106H240L350 250" stroke="#787b7e" stroke-width="1"/>
+            <g transform="translate(350 250)">
+              <circle r="8" stroke="#ff6024"/>
+              <circle r="4" fill="#ff6024"/>
+            </g>
+          </svg>
+          <a href="#mini4" class="figure" aria-live="polite"><span>FIG. 01</span> Mini4</a>
+          <div class="spin-tools"><button id="spin-tip" type="button" aria-label="回到初始角度"><svg viewBox="0 0 24 18" width="22" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 13C-3 11 1 4 12 4S27 12 14 14m4-4-4 4 5 2"/></svg><span>左右拖曳旋轉</span></button></div>
+          <div class="pager">
+            <button class="round" aria-label="上一件作品"><svg class="i flip"><use href="#right"/></svg></button>
+            <span class="index">01</span><span class="slash">/</span><span class="total">06</span>
+            <button class="round" aria-label="下一件作品"><svg class="i"><use href="#right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="works">
+      <div class="section-bar">
+        <h2>一些專案 <small>Projects</small></h2>
+        <div id="filters" role="group" aria-label="篩選作品"></div>
+      </div>
+      <div id="projects"></div>
+    </section>
+    <section id="about">
+      <div class="wrap section">
+        <h2>關於我 <small>About Me</small></h2>
+        <div class="about-body">
+          <div>
+            <h3>黃俊溢 <span>Jun Yi Huang</span></h3>
+            <p>我從土木工程跨進太空系統工程，參與探空火箭的系統整合與飛行前驗證。在陽明交大，我用 Mini4 雙軸台架研究電動缸的動態響應，分析姿態追蹤的誤差。</p>
+            <p>我也把機電整合用在家裡。做自動窗簾時，我讓小型伺服馬達負責解鎖，再用一罐硬幣的重量拉開窗簾。</p>
+            <a class="btn" href="Jun-Yi-Huang.pdf" download>下載履歷<svg class="i"><use href="#download"/></svg></a>
+          </div>
+          <div class="timeline">
+            <div><time>2024.01 起</time><div><strong>前瞻火箭研究中心（ARRC）</strong><p>系統工程師 · 建立 <a href="#mini4">Mini4 雙軸試驗台</a>的動態模型並執行桌邊驗證。2025 年透過 ARRC 參與 TASA 計畫，開發<a href="#arrc">臺灣盃發射場控制系統</a>。</p></div></div>
+            <div><time>2023 入學</time><div><strong>國立陽明交通大學</strong><p>太空系統工程碩士班 · 研究推力向量控制，參與 <a href="#ssto">SSTO 探空火箭</a>的系統整合與飛行前驗證。</p></div></div>
+            <div><time>2021 — 2025</time><div><strong>Terakie Inc.</strong><p>系統整合工程師 · 參與<a href="#magnus">馬格火箭 LIBRA 與 SCORPIO 系列</a>的子系統開發，製作<a href="#wheel">反應輪原型</a>與發射場控制應用程式。</p></div></div>
+            <div><time>2017 — 2021</time><div><strong>淡江大學</strong><p>土木工程學士</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Jun Yi Huang</span>
+    <a href="https://github.com/Hysus12" target="_blank" rel="noopener">Hysus12 ↗</a>
+    <a href="https://github.com/terakieR116" target="_blank" rel="noopener">terakieR116 ↗</a>
+    <a href="https://makerworld.com/en/@OuterSky" target="_blank" rel="noopener">OuterSky.co ↗</a>
+    <a href="credits.html">素材來源</a>
+    <a href="#home" aria-label="回到頁首" class="round"><svg class="i flip"><use href="#down"/></svg></a>
+  </footer>
+  <dialog id="detail" aria-labelledby="project-name">
+    <div class="detail-bar">
+      <span></span>
+      <a class="paper-file" target="_blank" rel="noopener" hidden>報告 PDF ↗</a>
+      <a class="language" href="?lang=en" lang="en" hreflang="en">EN</a>
+      <button class="print-report" type="button">列印</button>
+      <button aria-label="關閉作品" class="round"><svg class="i"><use href="#close"/></svg></button>
+    </div>
+    <article></article>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<title>黃俊溢 Jun Yi Huang · 工程履歷</title>
+<style>
+@font-face{font-family:Inter;src:url(assets/inter.woff2);font-weight:100 900}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{width:210mm;margin:auto;padding:12mm 16mm;font:10.5pt/1.6 Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#191a1c;print-color-adjust:exact}
+h1,h2,h3,p{margin:0}
+h1{font-size:30pt;letter-spacing:1px;line-height:1.25}
+h1 span{font-size:20pt;letter-spacing:-.7px;padding-left:10px}
+.head{display:flex;justify-content:space-between;align-items:center}
+.head div:last-child{text-align:right}
+a{color:inherit;text-decoration:underline;text-decoration-color:#989898;text-underline-offset:3px}
+.head a{display:block;font-size:10pt;margin:3px 0}
+.head p{font-size:12pt;margin-top:10px;color:#444}
+h2{font-size:14pt;display:flex;gap:11px;align-items:center;margin:17px 0 8px;border-bottom:1px solid #d6d6d4;padding-bottom:5px}
+h2 span{font:600 9pt Consolas,monospace;text-transform:uppercase;letter-spacing:1.7px;color:#c54111;margin-top:3px}
+h2:before{content:"";width:4px;height:16px;background:#fc5b1b}
+h3{font-size:11pt;margin-bottom:2px}
+p{color:#47494c}
+.row{display:grid;grid-template-columns:145px 1fr;margin-top:11px}
+.row>span{font:10.5pt/1.75 Consolas,monospace}
+.project{margin-top:12px}
+.project h3{display:flex;justify-content:space-between;align-items:baseline}
+.project span{font-size:9pt;color:#555;font-weight:500}
+.skills{display:grid;grid-template-columns:145px 1fr;row-gap:4px}
+</style>
+</head>
+<body>
+<div class="head">
+  <div><h1>黃俊溢<span>Jun Yi Huang</span></h1><p>嵌入式系統 · 硬體設計 · 太空系統工程</p></div>
+  <div><a href="https://github.com/Hysus12">github.com/Hysus12 ↗</a><a href="https://github.com/terakieR116">github.com/terakieR116 ↗</a></div>
+</div>
+<h2>工作與研究經驗 <span>Experience</span></h2>
+<div class="row"><span>2024.01 起</span><div>
+  <h3>前瞻火箭研究中心 ARRC · 系統工程師</h3>
+  <p>透過 ARRC 參與國家太空中心（TASA）計畫，設計多通道點火控制系統，執行失效模式與效應分析及介面測試。系統於 2025 年臺灣盃火箭競賽投入使用。</p>
+</div></div>
+<div class="row"><span>2021.05 — 2025.11</span><div>
+  <h3>Terakie Inc. · 系統整合工程師</h3>
+  <p>參與馬格火箭 LIBRA 與 SCORPIO 系列的子系統整合，製作反應輪原型、發射場操作介面與生產測試工具。<a href="https://www.youtube.com/watch?v=NxViplyqR7w">SCORPIO II 發射與回收紀錄 ↗</a></p>
+</div></div>
+<div class="row"><span>2023.09 起</span><div>
+  <h3>國立陽明交通大學 · 太空系統整合與控制研究</h3>
+  <p>在 11 人團隊中協調 <a href="https://nctu-alumni-voice.sec.nycu.edu.tw/?p=5069">SSTO 探空火箭 ↗</a> 的航電、酬載、結構與推進介面，參與跨系統測試及飛行前驗證。團隊於 2024 年 8 月在屏東旭海完成飛行與全箭回收。</p>
+</div></div>
+<h2>一些專案 <span>Projects</span></h2>
+<div class="project"><h3>Mini4 · 推力向量控制動態建模與桌邊驗證<span>MATLAB / Simulink / Simscape</span></h3>
+<p>建立電動缸與雙軸台架的動態模型。圓軌跡對照試驗中，分軸前饋使最後兩圈的向量均方根誤差由 3.923° 降至 1.180°（降低 69.9%）。誤差分解顯示，改善主要來自相位偏差縮小。</p></div>
+<div class="project"><h3><a href="https://github.com/Hysus12/Gnosis-public">Priora · 群體回答分布預測 ↗</a><span>AI-Stand / Gnosis / Python</span></h3>
+<p>以 TF-IDF 和嶺迴歸預測 GSS 群體回答分布。同題同年分組測試 549 筆，最高票命中率從基準的 43.90% 提升至 77.41%，平均絕對誤差 6.46 個百分點。跨年度測試 688 筆，命中率 68.75%。</p></div>
+<div class="project"><h3><a href="https://github.com/Hysus12/VirgoPilot">Virgo-Pilot · 飛控主板原型 ↗</a><span>KiCad / STM32H573 / ESP32-S3</span></h3>
+<p>在 72 × 125 mm 六層板上整合感測、控制、資料記錄與 Wi-Fi。以 Python 和 KiCad CLI 檢查設計，為三組電源增加 371 mm² 接地銅箔與 14 個過孔。已整理製造檔，首板上電待驗證。</p></div>
+<h2>學歷 <span>Education</span></h2>
+<div class="row"><span>2023 入學</span><strong>國立陽明交通大學　太空系統工程碩士班</strong></div>
+<div class="row"><span>2017 — 2021</span><strong>淡江大學　土木工程學士</strong></div>
+<h2>技術能力 <span>Skills</span></h2>
+<div class="skills">
+  <strong>硬體與韌體</strong><p>KiCad、STM32、ESP32、ESP8266、慣性感測、馬達控制</p>
+  <strong>程式與模擬</strong><p>Python、C++、TypeScript、MATLAB / Simulink</p>
+  <strong>設計與製造</strong><p>SolidWorks、AutoCAD、FDM / SLA 3D 列印</p>
+</div>
+<p style="border-top:1px solid #ddd;margin-top:18px;padding-top:10px;font-size:10pt">更多作品　　 <a href="https://github.com/Hysus12/THOR">THOR 自動窗簾 ↗</a>　　 <a href="https://hysus12.github.io/HephCAD/">HephCAD ↗</a>　　 <a href="https://makerworld.com/en/@OuterSky">OuterSky.co · MakerWorld 3D 列印作品集 ↗</a></p>
+</body>
+</html>

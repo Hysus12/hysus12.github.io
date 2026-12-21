@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>素材來源與授權 · Hysus</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/h.svg">
+  <script src="data.js"></script>
+</head>
+<body>
+  <main class="sources">
+    <a class="brand" href="index.html?lang=zh"><img src="assets/h.svg" alt="">Hysus</a>
+    <h2>素材來源與授權</h2>
+    <h3>首頁專案成品</h3>
+    <p>Mini4 採用既有的下段組裝模型、雙環、腳架接頭與腳墊，並依實機照片重建上部框架、電池、電路板、配線與雙槳。SSTO 使用原箭體模型與隊徽，Virgo-Pilot 使用電路板的 STEP 模型與板面圖。</p>
+    <p>LIBRA、SCORPIO III 與第一版反應輪依實物照片在 Blender 重建外觀。六張圖各自縮放，僅供外觀展示。</p>
+    <h3>Rocket AR 火箭模型</h3>
+    <p>Rocket AR 專案的模型預覽取自 <a href="https://github.com/terakieR116">terakieR116</a> 各展示頁的 GLB 檔。以下作者均以 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 授權模型。本站以 Blender 調整視角、材質、法線與燈光，重新渲染並轉為 WebP。模型各自縮放，圖中的軌道線為示意。</p>
+    <div id="models"></div>
+    <h3>專案圖文</h3>
+    <p>《探空任務－冒險永無止盡》試讀跨頁與宣傳圖取自馬格火箭的<a href="https://wabay.tw/projects/spacemission?locale=zh-TW">挖貝專案頁</a>。<a href="https://www.youtube.com/watch?v=hKhgXZ7e3AA">繪本介紹影片</a>由馬格火箭發布。</p>
+    <p>開源硬體與軟體的圖片及 GIF 取自 <a href="https://github.com/Hysus12">Hysus12</a> 的公開專案，保留原始檔，顯示時依版面裁切。</p>
+    <div id="repos"></div>
+    <p>© 2026 the Virgo-Pilot project copyright holders. Virgo-Pilot 原始設計、插圖與文件限非商業使用，第三方素材沿用原授權。</p>
+    <p>Priora 圖表以 <a href="https://github.com/Hysus12/Gnosis-public/blob/main/docs/gss-results.json">Gnosis 公開測試結果</a>繪製。資料來自 <a href="https://gss.norc.org/">NORC General Social Survey</a>。早期 <a href="https://github.com/Hysus12/AI-Stand">AI-Stand</a> 使用另一份測試集。</p>
+    <h3>航太實驗與團隊紀錄</h3>
+    <p>SSTO 照片與模型、ARRC 原型照片、Mini4 桌邊測試、著陸腳架、TVC 影片和 AR 側拍來自個人與團隊紀錄。影片已轉為無聲網頁版。照片及影片的權利歸原作者，未包含在程式碼授權中。</p>
+    <p>馬格火箭展場、LIBRA 和著陸腳架為專案照片。反應輪取自 magnus_rocket 於 2023 年 5 月 12 日發布的照片。<a href="https://www.youtube.com/watch?v=NxViplyqR7w">SCORPIO II 影片</a>由 YouTube 提供。</p>
+    <p>Mini4 的雙軸實測波形取自黃俊溢碩士論文第七版圖 7.7，數據摘自表 7.8，誤差分解依式（7.7）。桌邊診斷影片、著陸腳架及 TVC 的分時影像取自各專案影片。</p>
+    <p>SSTO 任務紀錄參考<a href="https://nctu-alumni-voice.sec.nycu.edu.tw/?p=5069">陽明交大校友通訊</a>與<a href="https://www.cna.com.tw/news/ait/202408050203.aspx">中央社報導</a>。</p>
+    <h3>3D 列印作品</h3>
+    <p>十件模型的封面、狐獴獎盃分色圖與影片來自我的 <a href="https://makerworld.com/en/@OuterSky">OuterSky.co 創作者頁面</a>。模型使用條件以各自的 MakerWorld 頁面為準。</p>
+    <h3>字體</h3>
+    <p>Inter · <a href="assets/inter.txt">SIL Open Font License</a></p>
+    <p><a href="https://fonts.google.com/specimen/Noto+Serif+TC">Noto Serif TC</a> · <a href="assets/noto-serif-tc.txt">SIL Open Font License</a> · 專案報告字型子集</p>
+    <br><a class="btn" href="index.html?lang=zh">回作品集</a>
+  </main>
+  <script>
+    document.querySelector('#models').innerHTML = rockets.map(([,name,repo,author,source]) =>
+      `<p><a href="https://sketchfab.com/3d-models/${source}">${name}</a> · ${author} · <a href="https://github.com/terakieR116/${repo}">展示頁原始碼</a></p>`).join('');
+    const licences = {virgo:'Noncommercial',heph:'MIT',power:'Apache 2.0',nose:'MIT'};
+    document.querySelector('#repos').innerHTML = projects.filter(p=>p.repo).map(p=>
+      `<p><a href="https://github.com/Hysus12/${p.repo}">${p.repo}</a>${licences[p.id] ? ' · <a href="assets/'+p.repo+'.txt">'+licences[p.id]+'</a>' : ''}</p>`).join('');
+  </script>
+</body>
+</html>
