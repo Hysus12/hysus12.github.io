@@ -26,7 +26,7 @@ const projects = [
   {
     id: 'mini4', title: 'Mini4', subtitle: '雙軸桌邊測試', category: '航太實驗', year: 2026,
     tech: ['ARRC', 'MATLAB / Simulink', 'Simscape', '閉迴路驗證'],
-    summary: '以雙軸台架驗證動態模型。圓軌跡對照試驗中，分軸前饋使最後兩圈的向量追蹤誤差降低 69.9%。',
+    summary: '我在雙軸台架上量測電動缸的反應延遲，加入分軸前饋後，圓軌跡最後兩圈的向量追蹤誤差降低 69.9%。',
     cover: 'mini4-test.jpg',
     media: [['mini4-test.mp4','桌邊診斷測試 · 無聲版']],
   },
@@ -61,7 +61,7 @@ const projects = [
   {
     id: 'landing', title: '著陸腳架', subtitle: '模型火箭收折機構', year: 2022, category: '航太實驗',
     tech: ['Landing Leg', '機構原型', '展開測試'],
-    summary: '模型火箭的四支著陸腳架可沿筒身收折。短片記錄單支腳架從收折到展開的過程。',
+    summary: '我把四支腳架做成收折式，收起時貼近箭身，展開後能增加支撐範圍。',
     cover: 'landing-legs.png',
     media: [['landing.mp4','單支腳架展開 · 約 2 秒，循環播放','landing.jpg'],['landing-legs.png','四支腳架完全展開後的桌面支撐狀態']],
     related: ['magnus','tvc']
@@ -69,7 +69,7 @@ const projects = [
   {
     id: 'tvc', title: 'TVC', subtitle: '模型火箭推力向量機構', year: 2023, category: '航太實驗',
     tech: ['Thrust Vector Control', '機構整合', '動作測試'],
-    summary: '模型火箭尾段的推力向量控制原型，影片從側面與底部呈現機構作動。',
+    summary: '我為模型火箭製作推力向量控制原型，在箭尾測試機構的偏轉動作。',
     cover: 'tvc.jpg',
     media: [['tvc.mp4','模型火箭 TVC 原型 · 23 秒無聲實拍']],
     related: ['magnus','mini4']
@@ -77,7 +77,7 @@ const projects = [
   {
     id: 'virgo', title: 'Virgo-Pilot', subtitle: '六層飛控主板', category: '硬體整合', year: 2026,
     repo: 'VirgoPilot', tech: ['KiCad', 'STM32H573', 'ESP32-S3'],
-    summary: '把慣性感測、氣壓量測、控制與記錄整合到一塊 72 × 125 mm 的原型板。',
+    summary: '我把飛控韌體測試需要的感測、控制與記錄整合在一塊六層板上，提供 8 路 PWM、2 組編碼器回授及 2 路 CAN。',
     media: [
       ['virgo-iso.png','六層飛控主板的 KiCad 等角渲染圖'],
       ['virgo-top.png','正面元件配置'],['virgo-bottom.png','背面元件配置'],
@@ -85,7 +85,7 @@ const projects = [
       ['schematic-sensors-compact.png','BMI088 慣性感測器和 BMP390 氣壓計的原理圖試作'],
       ['schematic-wifi-compact.png','ESP32-S3 供電、啟動與維護電路試作']
     ],
-    links: [['檢查紀錄','https://github.com/Hysus12/VirgoPilot/blob/main/Finish_10/CHANGES.md']]
+    links: [['接頭腳位表','https://github.com/Hysus12/VirgoPilot/blob/main/Fab_Release/doc/CONNECTOR-PINOUT.md'],['檢查紀錄','https://github.com/Hysus12/VirgoPilot/blob/main/Finish_10/CHANGES.md']]
   },
   {
     id: 'arrc', title: 'ARRC', subtitle: '臺灣盃發射場控制', category: '航太實驗', year: 2025,
@@ -132,7 +132,7 @@ const projects = [
   {
     id: 'outersky', title: 'OuterSky.co', subtitle: '3D 列印作品集', category: '3D / AR', year: '2025–2026',
     tech: ['3D 建模', '分色列印', 'MakerWorld'],
-    summary: '收錄我在 MakerWorld 發布的十件作品，包括四色狐獴生日獎盃、DJI RC 平板支架與錢幣展示架。',
+    summary: '為了用單色印表機製作四色生日獎盃，我把狐獴按顏色拆件，再分別列印、組裝。',
     cover: 'maker-3806968.webp',
     media: [['meerkat.mp4','狐獴生日獎盃的環繞展示 · 17 秒'],['meerkat-parts.webp','四種顏色的零件與組裝位置'],['maker-3806968.webp','正面與「2 YEARS」底座'],['meerkat-side.webp','組裝完成的狐獴與尾巴']],
     links: [['MakerWorld 個人頁','https://makerworld.com/en/@OuterSky'],['獎盃列印檔','https://makerworld.com/en/models/'+prints[0][1]]]
