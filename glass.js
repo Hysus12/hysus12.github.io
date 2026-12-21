@@ -1,23 +1,27 @@
 (() => {
   const glass = document.querySelector('.glass');
   if (!glass || matchMedia('(prefers-reduced-transparency:reduce), (forced-colors:active)').matches) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
   const clamp = x => Math.max(0, Math.min(1, x));
-  function bend(distance, radius) {
-    const rim = clamp(1 - distance / 18);
-    return clamp(.31 * clamp(1 - distance / radius) ** 1.3 + .88 * rim * rim * (3 - 2 * rim));
+  // Mirror the same refraction profile above and below the centre line.
+  function bend(depth, radius) {
+    const rim=clamp(1-depth/Math.min(19,radius*.66));
+    return .12*clamp(1-depth/radius)**2+.88*rim*rim*(3-2*rim);
   }
-  // Surface normals shared by the SVG and WebKit renderers.
+  function strength(width, channel) {
+    return (width<740 ? 21 : 28) + (channel-1)*.85;
+  }
   function surface(w,h,scale,write) {
-    const radius = h/2, width = Math.round(w*scale), height = Math.round(h*scale);
+    const radius=h/2, width=Math.round(w*scale), height=Math.round(h*scale);
     for (let y=0;y<height;y++) for (let x=0;x<width;x++) {
       const px=(x+.5)/scale, dy=(y+.5)/scale-radius;
       const dx=px-Math.min(w-radius,Math.max(radius,px));
-      const dist=Math.hypot(dx,dy), slope=Math.min(1,dist/radius);
-      const curve=bend(radius-dist,radius)/(dist||1);
+      const dist=Math.hypot(dx,dy);
+      const rim=bend(radius-dist,radius);
       const lateral=2*px/w-1;
-      const stretch=.48*lateral*Math.abs(lateral)**.6*(.25+.75*slope**1.5);
-      write(x,y,Math.max(-1,Math.min(1,stretch+dx*curve)),dy*curve);
+      const stretch=.72*lateral*rim;
+      const u=stretch+dx*rim/(dist||1), v=dy*rim/(dist||1);
+      write(x,y,Math.max(-1,Math.min(1,u)),v);
     }
   }
   function lens() {
@@ -37,7 +41,8 @@
     const ctx = map.getContext('2d');
     const source = glass.querySelector('feImage');
     const resize = () => {
-      const w=glass.clientWidth,h=glass.clientHeight,pad=20;
+      // Use a padded, pixel-aligned filter region so neither rim gets clipped.
+      const w=glass.clientWidth,h=glass.clientHeight,pad=24;
       if (!w || !h) return;
       map.width=w+pad*2; map.height=h+pad*2;
       const pixels=ctx.createImageData(map.width,map.height);
@@ -53,9 +58,9 @@
         el.setAttribute('width',map.width); el.setAttribute('height',map.height);
       }
       glass.querySelectorAll('feDisplacementMap').forEach((node,i)=>
-        node.setAttribute('scale',(w<740?17:25)+i-1));
+        node.setAttribute('scale',strength(w,i)));
       source.setAttribute('href',map.toDataURL());
-      glass.style.backdropFilter='url("#liquid") saturate(1.35) brightness(.98) blur(1px)';
+      glass.style.backdropFilter='url("#liquid") saturate(1.12) blur(.8px)';
     };
     new ResizeObserver(resize).observe(glass);
   }
@@ -78,9 +83,9 @@
       surface(width,height,scale,(x,y,dx,dy)=>{
         const base=(y*canvas.width+x)*3;
         for(let c=0;c<3;c++){
-          const strength=((width<740?17:25)+c-1)*scale/2;
-          const sx=Math.max(0,Math.min(canvas.width-1,Math.round(x-dx*strength)));
-          const sy=Math.round(y-dy*strength);
+          const amount=strength(width,c)*scale/2;
+          const sx=Math.max(0,Math.min(canvas.width-1,Math.round(x-dx*amount)));
+          const sy=Math.round(y-dy*amount);
           offsets[base+c]=(sy*canvas.width+sx)*4+c;
         }
       });
@@ -103,7 +108,9 @@
         const r = el.getBoundingClientRect();
         if (!visible(r)) continue;
         if (el.tagName === 'IMG') {
-          if (!el.naturalWidth || new URL(el.src).origin !== location.origin) continue;
+          if (!el.naturalWidth) continue;
+          const src = new URL(el.currentSrc || el.src);
+          if (src.protocol !== 'data:' && src.origin !== location.origin) continue;
           const cover = el.closest('.cover');
           bg.save();
           if (cover) {
@@ -112,7 +119,8 @@
           }
           const scale = Math.max(r.width/el.naturalWidth,r.height/el.naturalHeight);
           const w = el.naturalWidth*scale, h = el.naturalHeight*scale;
-          bg.drawImage(el,r.left-left+(r.width-w)/2,r.top+dy+(r.height-h)/2,w,h);
+          const [ox,oy]=getComputedStyle(el).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+          bg.drawImage(el,r.left-left+(r.width-w)*ox,r.top+dy+(r.height-h)*oy,w,h);
           bg.restore();
         } else if (el.matches('button,.btn')) {
           bg.fillStyle = getComputedStyle(el).backgroundColor;
@@ -160,8 +168,9 @@
         // Local WebKit previews may draw a file image but prohibit reading its pixels.
         for (let row=0;row<height;row++) {
           const slope=(row+.5)*2/height-1;
-          const inset=(1.2+4*Math.abs(slope)**1.5)*scale;
-          const shift=8.5*Math.sign(slope)*bend((1-Math.abs(slope))*height/2,height/2);
+          const rim=bend((1-Math.abs(slope))*height/2,height/2);
+          const shift=strength(width,1)*.5*rim*Math.sign(slope);
+          const inset=Math.abs(shift)*.72*scale;
           out.drawImage(sheet,inset,offset+(row-shift)*scale,sheet.width-2*inset,scale,
             0,row*scale,canvas.width,scale);
         }
@@ -176,7 +185,7 @@
       out.putImageData(buffer,0,0);
     };
   }
-  let pending = false, shine = .23, draw = null, last = -Infinity;
+  let pending = false, draw = null, last = -Infinity;
   function schedule() {
     if (!pending) {pending = true; requestAnimationFrame(update);}
   }
@@ -184,11 +193,6 @@
     pending = false;
     if (draw && last !== scrollY) draw();
     last = scrollY;
-    if (still.matches) return;
-    const goal = .5 + .36*Math.sin(scrollY*.005-.85);
-    shine += (goal-shine)*.24;
-    glass.style.setProperty('--shine',shine*100+'%');
-    if (Math.abs(goal-shine)>.001) schedule();
   }
   if (CSS.supports('backdrop-filter','url("#liquid")') && /Chrome|Chromium|Edg\//.test(navigator.userAgent)) lens();
   else draw = slices();

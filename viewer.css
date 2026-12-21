@@ -1,5 +1,6 @@
 .rocket-link {touch-action:pan-y pinch-zoom;cursor:grab;-webkit-touch-callout:none}
 .rocket-link img {pointer-events:none}
+.rocket-link canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .rocket-link:hover {transform:none}
 .rocket-link.dragging {cursor:grabbing}
 .spin-tools {position:absolute;bottom:1%;left:7%}

@@ -1,44 +1,141 @@
-// A turn consists of the original hero still and 59 fixed-elevation views.
+// One turn has 60 fixed-elevation angles. A small sheet covers every other
+// angle while the full 60-view sheet loads. Only the settled view needs 900px.
 const viewer = document.querySelector('.rocket-link');
 const still = viewer.querySelector('img');
 const reset = document.querySelector('#spin-tip');
+const tip = reset.querySelector('span');
 const steps = 60;
-let frame = 0, drag, suppressClick = false, cache = new Map();
-function preload(i) {
-  i = (i + steps) % steps;
-  if (!cache.has(i)) {
-    const key = showcase[current][0];
-    const image = new Image();
-    image.src = i ? 'assets/spin/'+key+'/'+i+'.webp' : 'assets/hero-'+key+'.webp';
-    cache.set(i, image);
+const canvas = document.createElement('canvas');
+canvas.hidden = true;
+canvas.setAttribute('aria-hidden','true');
+viewer.append(canvas);
+const ctx = canvas.getContext('2d');
+const constrained = navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || '');
+let frame = 0, drag, suppressClick = false, active, paintId, settleId, loadingId;
+
+function loadImage(src,priority='auto') {
+  const image = new Image();
+  image.decoding = 'async';
+  image.fetchPriority = priority;
+  image.src = src;
+  return image;
+}
+
+function requestSheet(model,quick,priority) {
+  const slot = quick ? 'preview' : 'full';
+  if (model[slot] || !ctx) return;
+  const src = 'assets/turn/'+model.key+(quick?'-quick':'')+'.webp';
+  const image = loadImage(src,priority);
+  const sheet = model[slot] = {image, ready:false, columns:quick?6:7, stride:quick?2:1};
+  image.decode().then(() => {
+    if (active !== model || (quick && model.full?.ready)) return;
+    sheet.ready = true;
+    if (!quick) model.preview = null;
+    // Warm the canvas before the first gesture without replacing the cover.
+    if (canvas.hidden && !frame) drawTile(sheet,0);
+    if (frame && model.detail !== frame) schedulePaint();
+  }).catch(() => {
+    if (active !== model) return;
+    sheet.failed = true;
+    if (quick) requestSheet(model,false,'high');
+    if (frame && model.preview?.failed && model.full?.failed) settle();
+  });
+}
+
+function prepareTurn() {
+  const model = active = {key:showcase[current][0], detail:0};
+  requestSheet(model,true,'high');
+  if (!constrained) {
+    // Let rapid pager clicks pass without fetching full-size sheets for skipped models.
+    setTimeout(() => {
+      if (model === active && !document.hidden && viewer.getBoundingClientRect().bottom > 0)
+        requestSheet(model,false,'low');
+    },350);
   }
-  return cache.get(i);
+}
+function updateTip() {
+  const label = frame ? tr('回到原位','Reset view') : tr('左右拖曳旋轉','Drag to rotate');
+  if (tip.textContent !== label) tip.textContent = label;
+}
+function useStill() {
+  still.style.visibility = '';
+  canvas.hidden = true;
+  clearTimeout(loadingId);
+  updateTip();
+}
+function schedulePaint() {
+  if (!paintId) paintId = requestAnimationFrame(paintTurn);
+}
+function paintTurn() {
+  paintId = 0;
+  if (!frame || active.detail === frame) return;
+  const sheet = active.full?.ready ? active.full : active.preview;
+  if (!sheet?.ready) return;
+  drawTile(sheet,frame);
+  still.style.visibility = 'hidden';
+  canvas.hidden = false;
+  clearTimeout(loadingId);
+  updateTip();
+}
+function drawTile(sheet,angle) {
+  const {image,columns,stride} = sheet;
+  const tile = Math.round(angle/stride) % (steps/stride);
+  const w = image.naturalWidth/columns, h = w*4/5;
+  if (canvas.width !== w) { canvas.width = w; canvas.height = h; }
+  ctx.clearRect(0,0,w,h);
+  ctx.drawImage(image,tile%columns*w,Math.floor(tile/columns)*h,w,h,0,0,w,h);
+  canvas.dataset.angle = tile*stride;
+}
+
+function settle() {
+  clearTimeout(settleId);
+  const model = active, n = frame;
+  if (!n || model.detail === n) return;
+  settleId = setTimeout(async () => {
+    const src = 'assets/spin/'+model.key+'/'+n+'.webp';
+    const image = loadImage(src,'high');
+    try { await image.decode(); } catch {
+      if (model === active && frame === n) {clearTimeout(loadingId); updateTip();}
+      return;
+    }
+    if (model !== active || frame !== n) return;
+    model.detail = n;
+    still.src = src;
+    useStill();
+  },80);
 }
 function turnTo(n) {
-  frame = (n % steps + steps) % steps;
-  const image = preload(frame);
-  const paint = () => {
-    if (cache.get(frame) !== image) return;
-    still.src = image.src;
-    reset.querySelector('span').textContent = frame ? tr('回到原位','Reset view') : tr('左右拖曳旋轉','Drag to rotate');
-  };
-  if (image.complete && image.naturalWidth) paint();
-  else image.onload = paint;
-  for (const d of [-1,1,-2,2]) preload(frame+d);
+  const next = (n % steps + steps) % steps;
+  if (next === frame) return;
+  frame = next;
+  clearTimeout(settleId);
+  if (!frame) {
+    if (active.detail) still.src = 'assets/hero-'+active.key+'.webp';
+    active.detail = 0;
+    useStill();
+    return;
+  }
+  if (active.detail === frame) useStill();
+  else schedulePaint();
+  if (!constrained) requestSheet(active,false,'high');
+  if (!drag?.active || !ctx || (active.preview?.failed && active.full?.failed)) settle();
 }
-function clearTurn(){
-  cache.clear();
+function clearTurn() {
+  clearTimeout(settleId);
+  cancelAnimationFrame(paintId);
+  paintId = 0;
   drag = null;
   frame = 0;
   viewer.classList.remove('dragging');
-  reset.querySelector('span').textContent = tr('左右拖曳旋轉','Drag to rotate');
+  useStill();
+  prepareTurn();
 }
+prepareTurn();
 reset.onclick = () => turnTo(0);
-viewer.onpointerenter = () => {preload(1);preload(-1)};
 viewer.onpointerdown = e => {
   if (!e.isPrimary || e.button !== 0) return;
   suppressClick = false;
-  drag = {id:e.pointerId,x:e.clientX,y:e.clientY,start:frame,active:false};
+  drag = {id:e.pointerId,x:e.clientX,y:e.clientY,start:frame,active:false,width:viewer.clientWidth};
   viewer.setPointerCapture(e.pointerId);
 };
 viewer.onpointermove = e => {
@@ -50,14 +147,19 @@ viewer.onpointermove = e => {
     if (Math.abs(dy) > Math.abs(dx)) return;
     drag.active = true;
     viewer.classList.add('dragging');
+    loadingId = setTimeout(() => {
+      if (!active.preview?.ready && !active.full?.ready && frame)
+        tip.textContent = tr('載入旋轉視角…','Loading views…');
+    },160);
   }
-  const shift = Math.round(dx * steps / viewer.clientWidth);
-  turnTo(drag.start+shift);
+  turnTo(drag.start + Math.round(dx*steps/drag.width));
 };
 function stopTurn(e) {
   if (e.pointerId !== drag?.id) return;
+  const moved = drag.active;
   drag = null;
   viewer.classList.remove('dragging');
+  if (moved) settle();
 }
 viewer.onpointerup = viewer.onpointercancel = viewer.onlostpointercapture = stopTurn;
 viewer.onclick = e => {

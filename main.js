@@ -33,8 +33,8 @@ const showcase = [
 let current = 0;
 $('.pager .total').textContent = num(showcase.length);
 function showProject(n) {
-  clearTurn();
   current = (n + showcase.length) % showcase.length;
+  clearTurn();
   const [key, name, project] = showcase[current];
   const img = $('#rocket-img');
   img.src = 'assets/hero-' + key + '.webp';
@@ -62,7 +62,8 @@ function graph() {
 function cover(p) {
   if (p.id === 'priora') return graph();
   const play = p.id === 'thor' || p.videos || p.film || p.media[0][0].endsWith('.mp4');
-  return `<img loading="lazy" src="assets/${p.cover || p.media[0][0]}" alt="">${play ? '<span class="play" aria-hidden="true"></span>' : ''}`;
+  const thumb = ['tvc','outersky'].includes(p.id) ? p.cover || p.media[0][0] : 'thumbs/'+p.id+'.webp';
+  return `<img loading="lazy" decoding="async" fetchpriority="low" src="assets/${thumb}" alt="">${play ? '<span class="play" aria-hidden="true"></span>' : ''}`;
 }
 
 const categories = english ? ['All','Aerospace','Hardware','Software','3D / AR','AI research'] : ['全部','航太實驗','硬體整合','軟體工具','3D / AR','AI 研究'];

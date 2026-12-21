@@ -10,27 +10,27 @@
   #home {padding-top:calc(var(--glass-height) + var(--gap))}
   .glass {
     pointer-events:none;position:absolute;inset:0;border-radius:inherit;overflow:hidden;
-    background:#ffffff12;
-    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    background:#ffffff30;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
     box-shadow:0 8px 28px #242a3610,0 2px 5px #3038460a,0 0 0 1px #41495619;
   }
   .glass svg {position:absolute;width:0;height:0}
-  .glass canvas {width:100%;height:100%;display:block;filter:saturate(1.35) brightness(.98) blur(.95px)}
+  .glass canvas {width:100%;height:100%;display:block;filter:saturate(1.12) blur(.8px)}
   .glass::after {
     content:"";position:absolute;inset:0;border-radius:inherit;
-    background:linear-gradient(180deg,#ffffff42,transparent 16%,transparent 86%,#ffffff26),
-      radial-gradient(ellipse 19% 4px at var(--shine,23%) 0%,white,transparent),
-      radial-gradient(ellipse 21% 5px at calc(100% - var(--shine,23%)) 100%,white,transparent);
-    box-shadow:inset 0 1.5px 1px white,inset 0 -1px 1px #ffffffee,
-      inset 1px 0 2px #fff,inset -1px 0 2px #fff,inset 0 -4px 7px #39425514;
+    background:linear-gradient(180deg,#ffffff55,transparent 12%,transparent 88%,#ffffff55),
+      radial-gradient(ellipse 25% 3px at 22% 0%,#fff,transparent),
+      radial-gradient(ellipse 25% 3px at 78% 100%,#fff,transparent);
+    box-shadow:inset 0 1px 1px white,inset 0 -1px 1px white,
+      inset 1px 0 2px #fff,inset -1px 0 2px #fff,inset 0 0 6px #39425517;
   }
-  .glass.sliced {background:none}
-  .glass.sliced::after {background-color:#ffffff12}
-  .bar {text-shadow:0 0 2px white,0 0 3px white,0 0 5px white,0 0 9px white}
+  .glass.sliced {background:transparent}
+  .glass.sliced::after {background-color:#ffffff30}
+  .bar {text-shadow:0 0 2px white,0 0 4px white,0 0 8px white}
   .bar nav a,.bar .language,.bar .brand,.bar summary{isolation:isolate;position:relative}
   .bar :is(nav a,.language,.brand,summary)::before {
-    content:"";position:absolute;inset:14% -5px;z-index:-1;pointer-events:none;
-    background:#ffffff85;filter:blur(5px);border-radius:14px;
+    content:"";position:absolute;inset:15% -6px;z-index:-1;pointer-events:none;
+    background:#ffffffad;filter:blur(6px);border-radius:14px;
   }
   .bar .brand img,.bar summary svg{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #fff)}
   .bar .accounts div {top:calc(100% + 24px)}
