@@ -175,7 +175,6 @@ function renderTraces(video,{emg,peaks,motors}) {
     }
     c.onpointerdown=e=>{
       if(!e.isPrimary || e.button!==0) return;
-      video.pause();
       c.setPointerCapture(e.pointerId);
       scrub(e);
     };
@@ -185,7 +184,6 @@ function renderTraces(video,{emg,peaks,motors}) {
       const target={ArrowRight:t+.1,ArrowLeft:t-.1,Home:0,End:seconds}[e.key];
       if(typeof target!=='number') return;
       e.preventDefault();
-      video.pause();
       video.currentTime=Math.min(seconds,Math.max(0,target));
       paint();
     };

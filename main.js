@@ -169,7 +169,9 @@ function paperBody(p,report){
     if(t.film||t.videos)return t.film?flightFilm(p.film):videos(p);
     if(t.video!==undefined){
       const [file,label,poster=p.cover]=p.media[t.video];
-      return `<figure class="record"><video src="assets/${file}" poster="assets/${poster}" aria-label="${label}" controls playsinline ${p.id==='landing'?'loop muted':''} preload="metadata"></video>
+      const playback = p.id==='nervloop' ? 'autoplay muted loop disablepictureinpicture' :
+        p.id==='landing' ? 'controls loop muted' : 'controls';
+      return `<figure class="record"><video src="assets/${file}" poster="assets/${poster}" aria-label="${label}" playsinline ${playback} preload="metadata"></video>
         <figcaption><b>${tr('影片','Video')} ${++vid}</b>${t.caption}</figcaption>
         ${p.id==='mini4'?tr('<button type="button" class="seek">▶　從 01:33 看手動擾動</button>','<button type="button" class="seek">▶ Disturbance at 01:33</button>'):''}
         </figure>`;
