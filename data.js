@@ -31,11 +31,10 @@ const projects = [
     media: [['mini4-test.mp4','桌邊診斷測試 · 無聲版']],
   },
   {
-    id: 'nervloop', title: 'NervLoop', subtitle: '肌電仿生手', category: '硬體整合', year: 2026,
-    tech: ['sEMG', '手勢辨識', '馬達控制', 'WebGL'],
-    summary: '我用六通道肌電區分放鬆與張手，讓使用者握住後能放鬆肌肉，主動張手時再鬆開。',
-    media: [['nervloop.mp4','手勢與仿生手實機對照','thumbs/nervloop.webp']],
-    links: [['NervLoop 官網與實機紀錄','https://nervloop.com/#demo'],['旋轉 3D 模型與切換手勢','https://nervloop.com/#technology']]
+    id: 'nervloop', title: '肌電仿生手', subtitle: 'NervLoop', category: '硬體整合', year: 2026,
+    tech: ['sEMG', '手勢辨識', '馬達控制', '位置回授'],
+    summary: '我用六通道肌電辨識五種狀態，讓仿生手在肌肉放鬆時保持手勢，主動張手時才鬆開。',
+    media: [['nervloop.mp4','手勢與仿生手實機對照','thumbs/nervloop.webp']]
   },
   {
     id: 'ssto', title: 'SSTO', subtitle: '交大太空探空火箭', category: '航太實驗', year: 2024,
