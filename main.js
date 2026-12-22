@@ -113,6 +113,40 @@ function youtubeVideos(p,t) {
     return `<div>${player}<a href="${url}" target="_blank" rel="noopener">${name}${t.film?' · YouTube':''} ↗</a></div>`;
   }).join('')}</div>`;
 }
+let playerAPI;
+function loopExcerpt(frame) {
+  const start = Number(frame.dataset.start);
+  let player, timer;
+  if (!playerAPI) playerAPI = new Promise(resolve=>{
+    if (window.YT?.Player) return resolve();
+    window.onYouTubeIframeAPIReady = resolve;
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    document.head.append(script);
+  });
+  playerAPI.then(()=>{
+    if (!frame.isConnected) return;
+    // Playlist looping would restart the entire film.
+    player = new YT.Player(frame,{events:{
+      onReady:({target})=>{
+        if (!frame.isConnected) return;
+        target.mute();
+        target.playVideo();
+        timer = setInterval(()=>{
+          if (target.getPlayerState()===1 && target.getDuration()>start &&
+              target.getCurrentTime()>=target.getDuration()-.12) target.seekTo(start,true);
+        },60);
+      },
+      onStateChange:({data,target})=>{
+        if (data===0 && frame.isConnected) {
+          target.seekTo(start,true);
+          target.playVideo();
+        }
+      }
+    }});
+  });
+  return ()=>{clearInterval(timer);player?.destroy();};
+}
 function relatedProjects(ids) {
   const rows=ids.map(id=>projects.find(p=>p.id===id));
   return `<h4>${tr('相關作品','Related projects')}</h4><div class="related">${rows.map(p=>`<a href="#${p.id}">${p.title} ${icon('right')}</a>`).join('')}</div>`;
@@ -168,6 +202,12 @@ function paperBody(p,report){
     if(t.table||t.bench)return paperTable(t.bench?benchmarkTable():t,++tab);
     if(t.rocketGallery) return rocketGallery();
     if(t.film||t.videos)return youtubeVideos(p,t);
+    if(t.excerpt){
+      const url = 'https://www.youtube.com/watch?v='+t.excerpt+'&t='+t.start+'s';
+      const embed = location.protocol==='file:' ? '' :
+        `<iframe data-start="${t.start}" tabindex="-1" title="${t.caption}" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${t.excerpt}?start=${t.start}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}&autoplay=1&mute=1&controls=0&playsinline=1&disablekb=1&fs=0"></iframe>`;
+      return `<figure class="record excerpt">${embed}<figcaption><b>${tr('影片','Video')} ${++vid}</b>${t.caption} · <a href="${url}" target="_blank" rel="noopener">YouTube 00:47 ↗</a></figcaption></figure>`;
+    }
     if(t.video!==undefined){
       const [file,label,poster=p.cover]=p.media[t.video];
       const playback = t.loop ? 'autoplay muted loop disablepictureinpicture' : 'controls';
@@ -180,7 +220,7 @@ function paperBody(p,report){
       <figcaption><b>${tr('圖','Figure')} ${++fig}</b>${t.comparison?tr('各測試集最高票選項命中率。三組均使用相同的百分比刻度。','Top-choice accuracy on a common scale across all three test splits.'):t.caption}</figcaption></figure>`;
   }).join('');
 }
-let releaseTraces;
+let releasePlayback;
 function openProject(p) {
   const report=reports[p.id],index=num(projects.indexOf(p)+1);
   const refs=[...(report.sources||[])];
@@ -223,12 +263,14 @@ function openProject(p) {
   }
 
   dialog.showModal();
-  if (p.id==='nervloop') releaseTraces=attachTraces(article.querySelector('video'));
+  if (p.id==='nervloop') releasePlayback=attachTraces(article.querySelector('video'));
+  const excerpt = article.querySelector('.excerpt iframe');
+  if (excerpt) releasePlayback=loopExcerpt(excerpt);
   dialog.scrollTop = 0;
 }
 function syncProject() {
-  releaseTraces?.();
-  releaseTraces = null;
+  releasePlayback?.();
+  releasePlayback = null;
   const hash = ({'#survey':'#priora', '#rocket':'#mission'})[location.hash] || location.hash;
   const p = projects.find(p => '#'+p.id === hash);
   if (p) openProject(p);

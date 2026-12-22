@@ -51,6 +51,7 @@ if (english) {
   for(const el of document.querySelectorAll('[download]')) el.href='Jun-Yi-Huang-en.pdf';
   document.querySelector('footer a[href="credits.html"]').href='credits-en.html';
   const strings = {
+    "四支著陸腳架展開測試": "Deployment test with all four landing legs",
     "位置回授": "Position feedback",
     "肌電仿生手": "Myoelectric hand",
     "手勢辨識": "Gesture recognition",

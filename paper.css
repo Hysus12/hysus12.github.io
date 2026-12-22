@@ -66,6 +66,9 @@ article[data-project="mission"] .plate.photos.cols-1 img[src$="rocket-ar.png"]{t
 .plot-axis{border-top:1px solid #8398a3;margin-left:var(--label);display:flex;justify-content:space-between;font:13px/2 Inter,sans-serif;color:#53646f}
 .plot-axis span{width:0;display:flex;justify-content:center}
 [data-project=nervloop] .record{max-width:560px;margin-inline:auto}
+.paper-body .excerpt{max-width:560px;margin-inline:auto}
+.excerpt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;pointer-events:none}
+.excerpt a{white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 [data-project=nervloop] .record video{aspect-ratio:2/1}
 .record video[autoplay],.videos .loop-clip{pointer-events:none}
 .hand-scope{--plot-h:110px;position:relative;background:#151719;color:#becad2;font:13px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums;padding:12px 14px;user-select:none;color-scheme:dark}
