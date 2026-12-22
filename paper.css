@@ -66,9 +66,6 @@ article[data-project="mission"] .plate.photos.cols-1 img[src$="rocket-ar.png"]{t
 .plot-axis{border-top:1px solid #8398a3;margin-left:var(--label);display:flex;justify-content:space-between;font:13px/2 Inter,sans-serif;color:#53646f}
 .plot-axis span{width:0;display:flex;justify-content:center}
 [data-project=nervloop] .record{max-width:560px;margin-inline:auto}
-.paper-body .excerpt{max-width:560px;margin-inline:auto}
-.excerpt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;pointer-events:none}
-.excerpt a{white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 [data-project=nervloop] .record video{aspect-ratio:2/1}
 .record video[autoplay],.videos .loop-clip{pointer-events:none}
 .hand-scope{--plot-h:110px;position:relative;background:#151719;color:#becad2;font:13px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums;padding:12px 14px;user-select:none;color-scheme:dark}
@@ -98,7 +95,7 @@ article[data-project="mission"] .plate.photos.cols-1 img[src$="rocket-ar.png"]{t
 }
 @media print{.hand-scope{display:none}}
 .record video{display:block;max-height:480px;width:100%;background:#131719;aspect-ratio:16/9}
-[data-project=landing] .record video,[data-project=outersky] .record video{aspect-ratio:9/16;height:min(60dvh,490px)}
+[data-project=outersky] .record video{aspect-ratio:9/16;height:min(60dvh,490px)}
 .seek{display:block;margin:10px auto;padding:6px 15px;font-size:14px;color:var(--navy);border:1px solid var(--rule);border-radius:4px}
 .references{border-top:1px solid var(--rule);margin:32px 0 0;padding-top:15px}
 .references h3{font-size:18px;margin:0 0 7px}
@@ -170,4 +167,18 @@ article[data-project="mission"] .plate.photos.cols-1 img[src$="rocket-ar.png"]{t
  .paper-body td,.paper-body th{padding:2.5pt 6pt}
  .wheel-frame{width:70mm}
  .paper-body figcaption,.note,.references li{font-size:9.5pt;line-height:1.5;margin-top:4pt}
+}
+
+@media screen {
+  [data-project=landing] .paper-body{
+    display:grid;grid-template-columns:minmax(0,406fr) minmax(0,540fr);
+    max-width:560px;margin:24px auto;gap:24px clamp(10px,2vw,16px)
+  }
+  [data-project=landing] .paper-body figure{margin:0;min-width:0}
+  [data-project=landing] .paper-body figure:is(:first-child,:last-child){grid-column:1/-1}
+  [data-project=landing] .record video{height:auto;aspect-ratio:406/720;max-height:none}
+  [data-project=landing] .record:last-child video{aspect-ratio:16/9}
+  [data-project=landing] .plate.photos.cols-1 a{height:auto;aspect-ratio:3/4}
+  [data-project=landing] .plate a img{display:block}
+  [data-project=landing] figcaption{margin-top:7px}
 }

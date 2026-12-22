@@ -90,8 +90,8 @@ const reports = {
     body:[
       {frames:'leg',labels:['0.00 s　收折','0.33 s　展開中','1.00 s　展開後'],caption:'單支腳架的展開過程，時間自影片起點計算。'},
       {video:0,loop:true,caption:'單支腳架展開測試，2022 年 10 月。'},
-      {excerpt:'NxViplyqR7w',start:47,caption:'四支著陸腳架展開測試'},
-      {plate:[1],caption:'四支腳架展開後的模型火箭。'}
+      {plate:[1],caption:'四支腳架展開後的模型火箭。'},
+      {video:2,loop:true,caption:'四支著陸腳架展開測試'}
     ]
   },
   tvc:{

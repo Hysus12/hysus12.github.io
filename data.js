@@ -69,7 +69,7 @@ const projects = [
     tech: ['Landing Leg', '機構原型', '展開測試'],
     summary: '我把四支腳架做成收折式，收起時貼近箭身，展開後能增加支撐範圍。',
     cover: 'landing-legs.png',
-    media: [['landing.mp4','單支腳架展開 · 約 2 秒，循環播放','landing.jpg'],['landing-legs.png','四支腳架完全展開後的桌面支撐狀態']],
+    media: [['landing.mp4','單支腳架展開 · 約 2 秒，循環播放','landing.jpg'],['landing-legs.png','四支腳架完全展開後的桌面支撐狀態'],['landing-four.mp4','四支著陸腳架展開測試','landing-four.jpg']],
     related: ['magnus','tvc']
   },
   {
