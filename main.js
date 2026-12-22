@@ -101,16 +101,17 @@ function rocketGallery() {
     </div>`;
   }).join('')}<p>${tr('所有火箭模型依 ','All rocket models are licensed under ')}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>${tr(' 授權使用。','.')}</p></div>`;
 }
-function videos(p) {
-  return `<div class="videos">${p.videos.map(([id,name]) => `<div>
-    <button data-video="${id}" aria-label="${tr('播放','Play ')}${name}"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span class="play"></span></button>
-    <a href="https://youtube.com/shorts/${id}" target="_blank" rel="noopener">${name} ↗</a></div>`).join('')}</div>`;
-}
-function flightFilm([id,name,poster]) {
-  const url = 'https://www.youtube.com/watch?v='+id;
-  return `<div class="videos film"><div>
-    <button data-video="${id}" aria-label="${tr('播放','Play ')}${name}"><img loading="lazy" src="${poster ? 'assets/'+poster : 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}" alt=""><span class="play"></span></button>
-    <a href="${url}" target="_blank" rel="noopener">${name} · YouTube ↗</a></div></div>`;
+function youtubeVideos(p,t) {
+  const clips = t.film ? [p.film] : p.videos;
+  // Local files have no HTTP referrer for the YouTube player.
+  const loop = t.loop && location.protocol !== 'file:';
+  return `<div class="videos${t.film?' film':''}">${clips.map(([id,name,poster])=>{
+    const url = (t.film?'https://www.youtube.com/watch?v=':'https://youtube.com/shorts/')+id;
+    const player = loop
+      ? `<iframe class="loop-clip" tabindex="-1" title="${name}" loading="lazy" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&disablekb=1&fs=0"></iframe>`
+      : `<button data-video="${id}" aria-label="${tr('播放','Play ')}${name}"><img loading="lazy" src="${poster ? 'assets/'+poster : 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}" alt=""><span class="play"></span></button>`;
+    return `<div>${player}<a href="${url}" target="_blank" rel="noopener">${name}${t.film?' · YouTube':''} ↗</a></div>`;
+  }).join('')}</div>`;
 }
 function relatedProjects(ids) {
   const rows=ids.map(id=>projects.find(p=>p.id===id));
@@ -166,11 +167,10 @@ function paperBody(p,report){
     if(t.eq)return `<div class="equation"><div>${t.eq}</div><span>(${t.ref})</span></div>`;
     if(t.table||t.bench)return paperTable(t.bench?benchmarkTable():t,++tab);
     if(t.rocketGallery) return rocketGallery();
-    if(t.film||t.videos)return t.film?flightFilm(p.film):videos(p);
+    if(t.film||t.videos)return youtubeVideos(p,t);
     if(t.video!==undefined){
       const [file,label,poster=p.cover]=p.media[t.video];
-      const playback = p.id==='nervloop' ? 'autoplay muted loop disablepictureinpicture' :
-        p.id==='landing' ? 'controls loop muted' : 'controls';
+      const playback = t.loop ? 'autoplay muted loop disablepictureinpicture' : 'controls';
       return `<figure class="record"><video src="assets/${file}" poster="assets/${poster}" aria-label="${label}" playsinline ${playback} preload="metadata"></video>
         <figcaption><b>${tr('影片','Video')} ${++vid}</b>${t.caption}</figcaption>
         ${p.id==='mini4'?tr('<button type="button" class="seek">▶　從 01:33 看手動擾動</button>','<button type="button" class="seek">▶ Disturbance at 01:33</button>'):''}
