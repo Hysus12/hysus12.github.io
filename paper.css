@@ -65,6 +65,7 @@ article[data-project="mission"] .plate.photos.cols-1 img[src$="rocket-ar.png"]{t
 .bar-line+.bar-line{margin-top:5px}
 .plot-axis{border-top:1px solid #8398a3;margin-left:var(--label);display:flex;justify-content:space-between;font:13px/2 Inter,sans-serif;color:#53646f}
 .plot-axis span{width:0;display:flex;justify-content:center}
+.paper-body .record video[src$="nervloop.mp4"]{aspect-ratio:2/1}
 .record video{display:block;max-height:480px;width:100%;background:#131719;aspect-ratio:16/9}
 [data-project=landing] .record video,[data-project=outersky] .record video{aspect-ratio:9/16;height:min(60dvh,490px)}
 .seek{display:block;margin:10px auto;padding:6px 15px;font-size:14px;color:var(--navy);border:1px solid var(--rule);border-radius:4px}
