@@ -178,6 +178,7 @@ function paperBody(p,report){
       <figcaption><b>${tr('圖','Figure')} ${++fig}</b>${t.comparison?tr('各測試集最高票選項命中率。三組均使用相同的百分比刻度。','Top-choice accuracy on a common scale across all three test splits.'):t.caption}</figcaption></figure>`;
   }).join('');
 }
+let releaseTraces;
 function openProject(p) {
   const report=reports[p.id],index=num(projects.indexOf(p)+1);
   const refs=[...(report.sources||[])];
@@ -220,9 +221,12 @@ function openProject(p) {
   }
 
   dialog.showModal();
+  if (p.id==='nervloop') releaseTraces=attachTraces(article.querySelector('video'));
   dialog.scrollTop = 0;
 }
 function syncProject() {
+  releaseTraces?.();
+  releaseTraces = null;
   const hash = ({'#survey':'#priora', '#rocket':'#mission'})[location.hash] || location.hash;
   const p = projects.find(p => '#'+p.id === hash);
   if (p) openProject(p);
