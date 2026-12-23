@@ -223,7 +223,7 @@ function openProject(p) {
   }
 
   dialog.showModal();
-  if (p.id==='nervloop') releaseTraces=attachTraces(article.querySelector('video'));
+  if (p.id==='nervloop') releaseTraces=attachTraces(...article.querySelectorAll('.record video'));
   dialog.scrollTop = 0;
 }
 function syncProject() {

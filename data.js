@@ -34,7 +34,7 @@ const projects = [
     id: 'nervloop', title: '肌電仿生手', subtitle: 'NervLoop', category: '硬體整合', year: 2026,
     tech: ['sEMG', '手勢辨識', '馬達控制', '位置回授'],
     summary: '我用六通道肌電辨識五種狀態，讓仿生手在肌肉放鬆時保持手勢，主動張手時才鬆開。',
-    media: [['nervloop.mp4','手勢與仿生手實機對照','thumbs/nervloop.webp']]
+    media: [['nervloop.mp4','手勢與仿生手實機對照','thumbs/nervloop.webp'],['nervloop-control.mp4','以手勢操作電腦','nervloop-control.webp']]
   },
   {
     id: 'ssto', title: 'SSTO', subtitle: '交大太空探空火箭', category: '航太實驗', year: 2024,
