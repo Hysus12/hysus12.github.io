@@ -223,6 +223,7 @@ function openProject(p) {
   }
 
   dialog.showModal();
+  dialog.focus(); // otherwise the language link is focused and ringed after a reload
   if (p.id==='nervloop') releaseTraces=attachTraces(...article.querySelectorAll('.record video'));
   dialog.scrollTop = 0;
 }

@@ -1,5 +1,6 @@
 @font-face{font-family:ReportSerif;src:url(assets/report-serif.ttf) format("truetype");font-weight:200 900;font-display:swap}
 #detail{--serif:"Times New Roman",ReportSerif,"Songti TC",serif;--navy:#17364d;--rule:#aab6bc;--fine:#d8dfe3;width:min(910px,96vw);padding:0 68px 48px;border-radius:7px;max-height:94dvh;scrollbar-gutter:stable}
+#detail:focus-visible{outline:none}
 .detail-bar{margin:0 -32px 30px;padding:11px 0;gap:22px;color:#364551;box-shadow:0 1px #dee2e4}
 .detail-bar span{margin-right:auto;font-size:13px}
 .print-report,.paper-file{font-size:13px;font-weight:550;color:#364551;white-space:nowrap}
